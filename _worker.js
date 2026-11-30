@@ -916,7 +916,8 @@ const mainPage = `
     <button type="submit" id="jump"> Jump! </button>
 </form>
 </div>
-<div id="color-box" style="width:64x;height:64px;"></div>
+<!--div id="color-box" style="width:64x;height:64px;"></div-->
+<div class="color-grid" id="colorGrid"></div>
 <script>
   function redirectToProxy(event) {
       event.preventDefault();
@@ -928,19 +929,37 @@ const mainPage = `
     document.getElementById('targetUrl').value = url;
     document.getElementById('jump').click();
 }
-    // 获取元素
-    const box = document.getElementById('color-box');
 
-    // 定时器：每隔 500 毫秒 (0.5 秒) 执行一次变色函数
-    setInterval(function() {
-        // 生成随机红、绿、蓝数值 (0-255)，利用三原色混合产生各种颜色
-        const r = Math.floor(Math.random() * 256);
-        const g = Math.floor(Math.random() * 256);
-        const b = Math.floor(Math.random() * 256);
+(function() {
+    // 每个色块对应的 CSS 颜色类名，按 红-绿-蓝 顺序循环
+    const colorClasses = [
+        // 第一轮
+        'red-1', 'green-1', 'blue-1',
+        // 第二轮
+        'red-2', 'green-2', 'blue-2',
+        // 第三轮
+        'red-3', 'green-3', 'blue-3',
+        // 第四轮
+        'red-4', 'green-4', 'blue-4'
+    ];
 
-        // 应用新颜色
-        box.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
-    }, 500);
+    // 获取容器
+    const grid = document.getElementById('colorGrid');
+    if (!grid) return;
+
+    // 清空容器
+    grid.innerHTML = '';
+
+    // 循环创建色块并添加到容器
+    colorClasses.forEach(className => {
+        const block = document.createElement('div');
+        block.className = `color-block ${className}`;
+        // 确保尺寸为 64x64 像素
+        block.style.width = '64px';
+        block.style.height = '64px';
+        grid.appendChild(block);
+    });
+})();
 </script>
 </body>
 </html>
@@ -967,20 +986,36 @@ const pwdPage = `
                 location.reload();
             }
 
-    // 获取元素
-    const box = document.getElementById('color-box');
+(function() {
+    // 每个色块对应的 CSS 颜色类名，按 红-绿-蓝 顺序循环
+    const colorClasses = [
+        // 第一轮
+        'red-1', 'green-1', 'blue-1',
+        // 第二轮
+        'red-2', 'green-2', 'blue-2',
+        // 第三轮
+        'red-3', 'green-3', 'blue-3',
+        // 第四轮
+        'red-4', 'green-4', 'blue-4'
+    ];
 
-    // 定时器：每隔 500 毫秒 (0.5 秒) 执行一次变色函数
-    setInterval(function() {
-        // 生成随机红、绿、蓝数值 (0-255)，利用三原色混合产生各种颜色
-        const r = Math.floor(Math.random() * 256);
-        const g = Math.floor(Math.random() * 256);
-        const b = Math.floor(Math.random() * 256);
+    // 获取容器
+    const grid = document.getElementById('colorGrid');
+    if (!grid) return;
 
-        // 应用新颜色
-        box.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
-    }, 500);
-</script>
+    // 清空容器
+    grid.innerHTML = '';
+
+    // 循环创建色块并添加到容器
+    colorClasses.forEach(className => {
+        const block = document.createElement('div');
+        block.className = `color-block ${className}`;
+        // 确保尺寸为 64x64 像素
+        block.style.width = '64px';
+        block.style.height = '64px';
+        grid.appendChild(block);
+    });
+})();</script>
     </head>
     
     <body>
@@ -990,7 +1025,8 @@ const pwdPage = `
                 Submit
             </button>
         </div>
-        <div id="color-box" style="width:64x;height:64px;"></div>
+        <!--div id="color-box" style="width:64x;height:64px;"></div-->
+<div class="color-grid" id="colorGrid"></div>
     </body>
 
 </html>
