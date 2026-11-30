@@ -10,7 +10,7 @@ const str = "/";
 const lastVisitProxyCookie = "__PROXY_VISITEDSITE__";
 const passwordCookieName = "__PROXY_PWD__";
 const proxyHintCookieName = "__PROXY_HINT__";
-const password = "2048";
+const password = "123";
 const showPasswordPage = true;
 const replaceUrlObj = "__location__yproxy__";
 
@@ -883,7 +883,7 @@ const mainPage = `
 <html>
 <head>
     <meta charset="utf-8">
-    <title>2048</title>
+    <title>Cf-proxy-ex</title>
     <style>
         * {
             margin: 0;
@@ -904,19 +904,107 @@ const mainPage = `
             justify-content: flex-start; /* 内容从顶部开始 */
             padding: 30px;
         }
+
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            margin: 20px 0; /* 避免顶部溢出 */
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #008cba;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+
+        }
+
+        button:hover {
+            background-color: #005f5f;
+        }
+
+        ul {
+            margin-top: 20px;
+            list-style-type: none;
+            font-size: 14px;
+            text-align: left;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        a {
+            color: #008cba;
+            text-decoration: none;
+            cursor:pointer;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                justify-content: flex-start; /* 确保顶部不会溢出 */
+            }
+
+            h1 {
+                font-size: 18px;
+            }
+
+            button {
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 15px;
+                margin-top: 10px; /* 调整顶部间距 */
+            }
+        }
     </style>
 </head>
 <body>
 <div class="container">
 <form id="urlForm" onsubmit="redirectToProxy(event)">
-    <h1>现代艺术</h1>
+    <h1>Cf-proxy-ex</h1>
     <label for="targetUrl">
         <input type="text" id="targetUrl" placeholder="Enter the target website here...">
     </label>
     <button type="submit" id="jump"> Jump! </button>
 </form>
 </div>
-<div id="colorBlock" style="width:64x;height:64px;"></div>
+
+<div id="colorBlock" style="width:64px;height: 64px;"></div>
+
+
 <script>
   function redirectToProxy(event) {
       event.preventDefault();
@@ -928,7 +1016,6 @@ const mainPage = `
     document.getElementById('targetUrl').value = url;
     document.getElementById('jump').click();
 }
-
 (function() {
     const colors = ['red', 'green', 'blue'];
     let index = 0;
@@ -969,7 +1056,6 @@ const pwdPage = `
                 //window.location.href = currentOrigin + "?" + oneWeekLater.toUTCString();
                 location.reload();
             }
-
 (function() {
     const colors = ['red', 'green', 'blue'];
     let index = 0;
@@ -985,7 +1071,7 @@ const pwdPage = `
         block.style.backgroundColor = colors[index];
     }, 500);
 })();
-</script>
+        </script>
     </head>
     
     <body>
@@ -995,7 +1081,7 @@ const pwdPage = `
                 Submit
             </button>
         </div>
-        <div id="colorBlock" style="width:64x;height:64px;"></div>
+<div id="colorBlock" style="width:64px;height: 64px;"></div>
     </body>
 
 </html>
