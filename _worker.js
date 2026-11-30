@@ -916,8 +916,7 @@ const mainPage = `
     <button type="submit" id="jump"> Jump! </button>
 </form>
 </div>
-<!--div id="color-box" style="width:64x;height:64px;"></div-->
-<div class="color-grid" id="colorGrid"></div>
+<div id="colorBlock" style="width:64x;height:64px;"></div>
 <script>
   function redirectToProxy(event) {
       event.preventDefault();
@@ -931,34 +930,19 @@ const mainPage = `
 }
 
 (function() {
-    // 每个色块对应的 CSS 颜色类名，按 红-绿-蓝 顺序循环
-    const colorClasses = [
-        // 第一轮
-        'red-1', 'green-1', 'blue-1',
-        // 第二轮
-        'red-2', 'green-2', 'blue-2',
-        // 第三轮
-        'red-3', 'green-3', 'blue-3',
-        // 第四轮
-        'red-4', 'green-4', 'blue-4'
-    ];
+    const colors = ['red', 'green', 'blue'];
+    let index = 0;
+    const block = document.getElementById('colorBlock');
+    if (!block) return;
 
-    // 获取容器
-    const grid = document.getElementById('colorGrid');
-    if (!grid) return;
+    // 初始颜色
+    block.style.backgroundColor = colors[index];
 
-    // 清空容器
-    grid.innerHTML = '';
-
-    // 循环创建色块并添加到容器
-    colorClasses.forEach(className => {
-        const block = document.createElement('div');
-        block.className = `color-block ${className}`;
-        // 确保尺寸为 64x64 像素
-        block.style.width = '64px';
-        block.style.height = '64px';
-        grid.appendChild(block);
-    });
+    // 每 500 毫秒切换一次颜色
+    setInterval(() => {
+        index = (index + 1) % colors.length;
+        block.style.backgroundColor = colors[index];
+    }, 500);
 })();
 </script>
 </body>
@@ -987,35 +971,21 @@ const pwdPage = `
             }
 
 (function() {
-    // 每个色块对应的 CSS 颜色类名，按 红-绿-蓝 顺序循环
-    const colorClasses = [
-        // 第一轮
-        'red-1', 'green-1', 'blue-1',
-        // 第二轮
-        'red-2', 'green-2', 'blue-2',
-        // 第三轮
-        'red-3', 'green-3', 'blue-3',
-        // 第四轮
-        'red-4', 'green-4', 'blue-4'
-    ];
+    const colors = ['red', 'green', 'blue'];
+    let index = 0;
+    const block = document.getElementById('colorBlock');
+    if (!block) return;
 
-    // 获取容器
-    const grid = document.getElementById('colorGrid');
-    if (!grid) return;
+    // 初始颜色
+    block.style.backgroundColor = colors[index];
 
-    // 清空容器
-    grid.innerHTML = '';
-
-    // 循环创建色块并添加到容器
-    colorClasses.forEach(className => {
-        const block = document.createElement('div');
-        block.className = `color-block ${className}`;
-        // 确保尺寸为 64x64 像素
-        block.style.width = '64px';
-        block.style.height = '64px';
-        grid.appendChild(block);
-    });
-})();</script>
+    // 每 500 毫秒切换一次颜色
+    setInterval(() => {
+        index = (index + 1) % colors.length;
+        block.style.backgroundColor = colors[index];
+    }, 500);
+})();
+</script>
     </head>
     
     <body>
@@ -1025,8 +995,7 @@ const pwdPage = `
                 Submit
             </button>
         </div>
-        <!--div id="color-box" style="width:64x;height:64px;"></div-->
-<div class="color-grid" id="colorGrid"></div>
+        <div id="colorBlock" style="width:64x;height:64px;"></div>
     </body>
 
 </html>
