@@ -928,14 +928,19 @@ const mainPage = `
     document.getElementById('targetUrl').value = url;
     document.getElementById('jump').click();
 }
-            //色块
-            const box = document.getElementById("color-box");
-            setInterval(function() {
-                const r = Math.floor(Math.random() * 256;);
-                const g = Math.floor(Math.random() * 256);
-                const b = Math.floor(Math.random() * 256);
-                box.style.backgroundColor = `rgb(${r}, {g}, {b})`;
-                }, 500);
+     // 获取元素
+    const box = document.getElementById('color-box');
+
+    // 定时器：每隔 500 毫秒 (0.5 秒) 执行一次变色函数
+    setInterval(function() {
+        // 生成随机红、绿、蓝数值 (0-255)，利用三原色混合产生各种颜色
+        const r = Math.floor(Math.random() * 256);
+        const g = Math.floor(Math.random() * 256);
+        const b = Math.floor(Math.random() * 256);
+
+        // 应用新颜色
+        box.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+    }, 500);
 </script>
 </body>
 </html>
@@ -962,14 +967,19 @@ const pwdPage = `
                 location.reload();
             }
             
-            //色块
-            const box = document.getElementById("color-box");
-            setInterval(function() {
-                const r = Math.floor(Math.random() * 256;);
-                const g = Math.floor(Math.random() * 256);
-                const b = Math.floor(Math.random() * 256);
-                box.style.backgroundColor = `rgb(${r}, {g}, {b})`;
-                }, 500);
+    // 获取元素
+    const box = document.getElementById('color-box');
+
+    // 定时器：每隔 500 毫秒 (0.5 秒) 执行一次变色函数
+    setInterval(function() {
+        // 生成随机红、绿、蓝数值 (0-255)，利用三原色混合产生各种颜色
+        const r = Math.floor(Math.random() * 256);
+        const g = Math.floor(Math.random() * 256);
+        const b = Math.floor(Math.random() * 256);
+
+        // 应用新颜色
+        box.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+    }, 500);
         </script>
     </head>
     
