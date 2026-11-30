@@ -928,7 +928,7 @@ const mainPage = `
     document.getElementById('targetUrl').value = url;
     document.getElementById('jump').click();
 }
-     // 获取元素
+    // 获取元素
     const box = document.getElementById('color-box');
 
     // 定时器：每隔 500 毫秒 (0.5 秒) 执行一次变色函数
@@ -966,7 +966,7 @@ const pwdPage = `
                 //window.location.href = currentOrigin + "?" + oneWeekLater.toUTCString();
                 location.reload();
             }
-            
+
     // 获取元素
     const box = document.getElementById('color-box');
 
@@ -980,7 +980,7 @@ const pwdPage = `
         // 应用新颜色
         box.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
     }, 500);
-        </script>
+</script>
     </head>
     
     <body>
