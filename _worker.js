@@ -10,7 +10,7 @@ const str = "/";
 const lastVisitProxyCookie = "__PROXY_VISITEDSITE__";
 const passwordCookieName = "__PROXY_PWD__";
 const proxyHintCookieName = "__PROXY_HINT__";
-const password = "123";
+const password = "2048";
 const showPasswordPage = true;
 const replaceUrlObj = "__location__yproxy__";
 
@@ -883,7 +883,7 @@ const mainPage = `
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Cf-proxy-ex</title>
+    <title>2048</title>
     <style>
         * {
             margin: 0;
@@ -994,7 +994,7 @@ const mainPage = `
 <body>
 <div class="container">
 <form id="urlForm" onsubmit="redirectToProxy(event)">
-    <h1>Cf-proxy-ex</h1>
+    <h1>艺术</h1>
     <label for="targetUrl">
         <input type="text" id="targetUrl" placeholder="Enter the target website here...">
     </label>
@@ -1016,6 +1016,8 @@ const mainPage = `
     document.getElementById('targetUrl').value = url;
     document.getElementById('jump').click();
 }
+
+//色块
 (function() {
     const colors = ['red', 'green', 'blue'];
     let index = 0;
@@ -1040,6 +1042,7 @@ const pwdPage = `
 <html>
     
     <head>
+<title>2048</title>
         <script>
             function setPassword() {
                 try {
@@ -1056,6 +1059,8 @@ const pwdPage = `
                 //window.location.href = currentOrigin + "?" + oneWeekLater.toUTCString();
                 location.reload();
             }
+
+//色块
 (function() {
     const colors = ['red', 'green', 'blue'];
     let index = 0;
@@ -1081,7 +1086,9 @@ const pwdPage = `
                 Submit
             </button>
         </div>
+
 <div id="colorBlock" style="width:64px;height: 64px;"></div>
+
     </body>
 
 </html>
